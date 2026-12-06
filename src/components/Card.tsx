@@ -2,9 +2,9 @@ import * as React from "react";
 import { cn } from "../lib/cn";
 
 const variants = {
-  default: "border border-border bg-card text-card-foreground shadow-sm",
+  default: "border border-border bg-card text-card-foreground",
   elevated: "border border-border bg-card text-card-foreground shadow-md",
-  outline: "border-2 border-border bg-background text-foreground",
+  outline: "border border-border bg-background text-foreground",
   muted: "border border-transparent bg-muted text-foreground",
 } as const;
 

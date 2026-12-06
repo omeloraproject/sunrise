@@ -53,6 +53,34 @@ Import components:
 import { Button, Card, Badge, Input, PageShell } from "@omelora/sunrise";
 ```
 
+## Shared CSS tokens (any app, Tailwind or not)
+
+`src/tokens.ts` holds the values every Omelora site shares: fonts by role, brand colors, neutrals, type sizes, spacing, radii and button sizes. `npm run build:css` turns it into `sunrise.css`, a set of `--sr-*` CSS variables.
+
+```ts
+// app/layout.tsx (or any root stylesheet)
+import "@omelora/sunrise/sunrise.css";
+```
+
+```css
+.card-title { font-family: var(--sr-font-ui); color: var(--sr-ink); }
+.card-blurb { font-family: var(--sr-font-text); color: var(--sr-text-soft); }
+.card-meta  { font-family: var(--sr-font-meta); font-size: var(--sr-text-sm); color: var(--sr-muted); }
+```
+
+Fonts by role:
+
+| Variable | Font | Use for |
+| --- | --- | --- |
+| `--sr-font-ui` | DM Sans | headings, titles, buttons, inputs, small interface text |
+| `--sr-font-text` | Sora | longer descriptions on main and basic pages |
+| `--sr-font-meta` | Inter | grey detail lines and counts |
+| `--sr-font-display` | Athletics | big display words |
+
+The font variables read the next/font variables first (`--font-dm-sans`, `--font-sora`, `--font-inter`), so load those fonts with `variable:` set to those names.
+
+To change a token, edit `src/tokens.ts`, run `npm run build:css`, and commit both files.
+
 ## Notes
 
 - Hex values in `theme.ts` are placeholders. Swap them once you pull exact brand colors from Zite.

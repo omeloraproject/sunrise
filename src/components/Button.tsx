@@ -3,14 +3,14 @@ import { cn } from "../lib/cn";
 
 const variants = {
   primary:
-    "bg-primary text-primary-foreground hover:bg-sunrise-600 shadow-sm",
+    "bg-primary text-primary-foreground hover:bg-sunrise-600",
   secondary:
-    "bg-secondary text-secondary-foreground hover:bg-pink-600 shadow-sm",
+    "bg-secondary text-secondary-foreground hover:bg-pink-600",
   outline:
     "border border-border bg-background text-foreground hover:bg-muted",
   ghost: "bg-transparent text-foreground hover:bg-muted",
   destructive:
-    "bg-destructive text-destructive-foreground hover:bg-red-600 shadow-sm",
+    "bg-destructive text-destructive-foreground hover:bg-red-600",
 } as const;
 
 const sizes = {
@@ -47,7 +47,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         type={type}
         disabled={disabled}
         className={cn(
-          "inline-flex items-center justify-center font-medium transition-colors",
+          "inline-flex items-center justify-center font-semibold transition-colors duration-150",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
           "disabled:pointer-events-none disabled:opacity-50",
           variants[variant],

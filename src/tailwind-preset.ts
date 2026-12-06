@@ -29,7 +29,7 @@ export const sunrisePreset = {
         },
         primary: {
           DEFAULT: theme.colors.sunrise[500],
-          foreground: "#FFFFFF",
+          foreground: "#202124",
         },
         secondary: {
           DEFAULT: theme.colors.pink[500],

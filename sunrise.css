@@ -1,0 +1,77 @@
+/* Sunrise: Omelora's shared design tokens.
+   Generated from src/tokens.ts by scripts/build-css.mjs. Do not edit by hand.
+   Import once at the root of an app:  import "@omelora/sunrise/sunrise.css";
+
+   Fonts by role:
+     --sr-font-ui       headings, titles, buttons, inputs, small interface text (DM Sans)
+     --sr-font-text     longer descriptions on main and basic pages (Sora)
+     --sr-font-meta     grey detail lines and counts (Inter)
+     --sr-font-display  big display words (Athletics) */
+
+:root {
+  --sr-font-ui: var(--font-dm-sans), "DM Sans", sans-serif;
+  --sr-font-text: var(--font-sora), "Sora", sans-serif;
+  --sr-font-meta: var(--font-inter), "Inter", sans-serif;
+  --sr-font-display: "Athletics", sans-serif;
+
+  --sr-navy: #10245a;
+  --sr-blue: #0a6fd1;
+  --sr-blue-dark: #075aa8;
+  --sr-sun: #ffc531;
+  --sr-orange: #f48926;
+  --sr-red: #f82c4e;
+  --sr-pink: #ff4da1;
+  --sr-sky: #09b5ff;
+  --sr-cyan: #02baff;
+  --sr-lime: #beea88;
+  --sr-cream: #fff8ed;
+  --sr-white: #ffffff;
+  --sr-ink: #111111;
+  --sr-text: #262626;
+  --sr-text-soft: #333333;
+  --sr-muted: #555555;
+  --sr-placeholder: #6b6b6b;
+  --sr-surface: #f2f2f0;
+  --sr-line: #e4e7ec;
+  --sr-border: #e5e5e3;
+  --sr-border-strong: #c4c8cf;
+  --sr-danger: #b42318;
+  --sr-sky-tint: #eef8fe;
+  --sr-sky-edge: #a9d8f5;
+
+  --sr-text-xs: .75rem;
+  --sr-text-sm: .88rem;
+  --sr-text-base: 1rem;
+  --sr-text-lg: 1.15rem;
+  --sr-text-xl: 1.5rem;
+  --sr-text-2xl: clamp(1.6rem, 2.6vw, 2.1rem);
+
+  --sr-space-1: 4px;
+  --sr-space-2: 8px;
+  --sr-space-3: 12px;
+  --sr-space-4: 16px;
+  --sr-space-5: 20px;
+  --sr-space-6: 24px;
+  --sr-space-8: 32px;
+  --sr-space-10: 40px;
+  --sr-space-12: 48px;
+  --sr-space-16: 64px;
+
+  --sr-radius-sm: .5rem;
+  --sr-radius-md: .8rem;
+  --sr-radius-lg: 1rem;
+  --sr-radius-xl: 1.5rem;
+  --sr-radius-full: 999px;
+
+  --sr-btn-h-sm: 38px;
+  --sr-btn-h: 40px;
+  --sr-btn-h-lg: 54px;
+  --sr-btn-border: 1.5px;
+  --sr-btn-press-shadow: inset 0 -3px 0 rgba(0, 0, 0, .12);
+
+  --sr-layout-content-max: 1200px;
+  --sr-layout-gutter: 24px;
+  --sr-layout-gutter-phone: 12px;
+
+  --sr-focus: 3px solid var(--sr-navy);
+}

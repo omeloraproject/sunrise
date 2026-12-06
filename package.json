@@ -1,6 +1,6 @@
 {
   "name": "@omelora/sunrise",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": false,
   "type": "module",
   "main": "./src/index.ts",
@@ -8,15 +8,19 @@
   "exports": {
     ".": "./src/index.ts",
     "./theme": "./src/theme.ts",
-    "./tailwind-preset": "./src/tailwind-preset.ts"
+    "./tailwind-preset": "./src/tailwind-preset.ts",
+    "./sunrise.css": "./sunrise.css",
+    "./tokens": "./src/tokens.ts"
   },
   "files": [
     "src",
-    "dist"
+    "dist",
+    "sunrise.css"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "typecheck": "tsc -p tsconfig.build.json --noEmit"
+    "build": "npm run build:css && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit",
+    "build:css": "node scripts/build-css.mjs"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",

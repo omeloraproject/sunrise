@@ -61,11 +61,11 @@ export const colors = {
 
   // Semantic aliases
   background: "#FFFFFF",
-  foreground: "#1F1F1F",
-  muted: "#F5F5F5",
-  mutedForeground: "#666666",
-  border: "#E5E5E5",
-  ring: "#FF971E",
+  foreground: "#202124",
+  muted: "#F7F7F5",
+  mutedForeground: "#666A73",
+  border: "#E7E7E4",
+  ring: "#525252",
   destructive: "#EF4444",
   destructiveForeground: "#FAFAFA",
   card: "#FFFFFF",

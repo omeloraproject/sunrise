@@ -12,6 +12,20 @@ export {
 } from "./theme";
 export type { SunriseTheme } from "./theme";
 
+export {
+  tokens,
+  fontRoles,
+  brand,
+  neutral,
+  tint,
+  text,
+  spacing,
+  radius,
+  button,
+  layout,
+} from "./tokens";
+export type { SunriseTokens } from "./tokens";
+
 export { sunrisePreset } from "./tailwind-preset";
 
 export { Button } from "./components/Button";
@@ -43,3 +57,5 @@ export { PageShell } from "./components/PageShell";
 export type { PageShellProps } from "./components/PageShell";
 
 export { cn } from "./lib/cn";
+export { SearchInput } from "./components/SearchInput";
+export type { SearchInputProps } from "./components/SearchInput";
