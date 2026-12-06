@@ -77,6 +77,16 @@ Fonts by role:
 | `--sr-font-meta` | Inter | grey detail lines and counts |
 | `--sr-font-display` | Athletics | big display words |
 
+**The rule:** Sora for anything people read as sentences, DM Sans for anything they scan or click.
+
+| On a page | Font |
+| --- | --- |
+| Page titles and section headings | `--sr-font-ui` |
+| Description paragraphs, instruction steps, story text, prose on the landing and text-only pages | `--sr-font-text` |
+| Tags, buttons, form labels and inputs, sidebars, status lines ("44 of 75 spots filled") | `--sr-font-ui` |
+| Small grey detail lines and counts | `--sr-font-meta` |
+| Cards and lists on boards (activities, projects) | `--sr-font-ui`, never Sora |
+
 The font variables read the next/font variables first (`--font-dm-sans`, `--font-sora`, `--font-inter`), so load those fonts with `variable:` set to those names.
 
 To change a token, edit `src/tokens.ts`, run `npm run build:css`, and commit both files.
