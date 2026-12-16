@@ -135,7 +135,7 @@ import { OmeloraNavbar } from "@omelora/sunrise/navbar"; // styles come with sun
 <OmeloraNavbar origin="https://www.omelora.org" />
 ```
 
-The bar on omelora.org. Use it on every public Omelora page. `origin` is the site it's on, so links to that site stay on it. Bridge and the Fundraise portal use `AppShell` instead. Needs DM Sans, Inter and Sora loaded.
+The bar on omelora.org. Use it on every public Omelora page. `origin` is the site it's on, so links to that site stay on it. It has buttons to log in to Bridge and to Fundraise; pass `signIn` to change them. Bridge and the Fundraise portal use `AppShell` instead. Needs DM Sans, Inter and Sora loaded.
 
 ## Scene
 

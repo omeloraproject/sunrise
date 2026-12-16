@@ -30,7 +30,11 @@ export const OMELORA_NAV: NavItem[] = [
   { label: "Volunteer", href: `${HOME}/volunteer` },
 ];
 
-export const OMELORA_SIGN_IN: NavLink = { label: "Log in to Bridge", href: "https://bridge.omelora.org" };
+/** Bridge is for volunteers. Fundraise is for clubs. */
+export const OMELORA_SIGN_IN: NavLink[] = [
+  { label: "Log in to Bridge", href: "https://bridge.omelora.org" },
+  { label: "Log in to Fundraise", href: "https://fundraise.omelora.org/signin" },
+];
 export const OMELORA_DONATE: NavLink = { label: "Donate", href: "https://givebutter.com/kfk2025" };
 
 const SOCIALS: { label: string; href: string; icon: ReactNode }[] = [
@@ -60,7 +64,7 @@ type Props = {
   items?: NavItem[];
   /** Label of the top-level item for the current site, shown as selected. */
   active?: string;
-  signIn?: NavLink | null;
+  signIn?: NavLink | NavLink[] | null;
   cta?: NavLink;
   logoHref?: string;
   showSocials?: boolean;
@@ -112,6 +116,7 @@ export function OmeloraNavbar({
   const base = origin?.replace(/\/$/, "");
   const local = (href: string) =>
     base && (href === base || href.startsWith(base + "/")) ? href.slice(base.length) || "/" : href;
+  const signIns = signIn ? [signIn].flat() : [];
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -186,12 +191,12 @@ export function OmeloraNavbar({
               ))}
             </div>
           )}
-          {signIn && (
-            <a href={local(signIn.href)} className="onav-signin">
+          {signIns.map((link) => (
+            <a key={link.href} href={local(link.href)} className="onav-signin">
               <SignInIcon />
-              {signIn.label}
+              {link.label}
             </a>
-          )}
+          ))}
           <a href={local(cta.href)} className="onav-cta">
             {cta.label}
           </a>
@@ -225,10 +230,15 @@ export function OmeloraNavbar({
               </a>
             ),
           )}
-          {signIn && (
-            <a href={local(signIn.href)} className="onav-mobile-link">
-              {signIn.label}
-            </a>
+          {signIns.length > 0 && (
+            <div className="onav-mobile-signins">
+              {signIns.map((link) => (
+                <a key={link.href} href={local(link.href)} className="onav-signin">
+                  <SignInIcon />
+                  {link.label}
+                </a>
+              ))}
+            </div>
           )}
           {showSocials && (
             <div className="onav-mobile-socials">
