@@ -128,6 +128,24 @@ import { OrgLink, OrgIcon } from "@omelora/sunrise/org-link"; // styles come wit
 
 Use `OrgLink` wherever a team, school or partner center is named. It shows the picture, or initials on a color picked from the id, then the linked name. Leave `href` out when there's no public page.
 
+## Navbar
+
+```tsx
+import { OmeloraNavbar } from "@omelora/sunrise/navbar"; // styles come with sunrise.css
+<OmeloraNavbar origin="https://www.omelora.org" />
+```
+
+The bar on omelora.org. Use it on every public Omelora page. `origin` is the site it's on, so links to that site stay on it. Bridge and the Fundraise portal use `AppShell` instead. Needs DM Sans, Inter and Sora loaded.
+
+## Scene
+
+```tsx
+import { Scene } from "@omelora/sunrise/scene"; // styles come with sunrise.css
+<Scene>{cards}</Scene>
+```
+
+A painted sky with hills and palm trees behind white cards. For project pages. Keep text inside cards, so it stays easy to read.
+
 ## Photo card
 
 ```tsx

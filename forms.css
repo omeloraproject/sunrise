@@ -28,9 +28,9 @@
 .srf-feature-photo { display: block; width: 100%; height: 170px; object-fit: cover; object-position: 50% 60%; background: var(--sr-surface); }
 .srf-feature-body { padding: 14px 16px 14px; }
 .srf-page .srf-feature-label { font-size: 12px; color: var(--sr-form-caption); }
-.srf-page .srf-feature h2 { margin-top: 0; font: 600 18px/1.3 var(--sr-font-text); letter-spacing: -.015em; color: var(--sr-form-ink); text-wrap: balance; }
-.srf-feature h2 a { color: inherit; text-decoration: none; }
-.srf-feature h2 a:hover { text-decoration: underline; text-underline-offset: .15em; }
+.srf-page .srf-feature :is(h1, h2) { margin-top: 0; font: 600 18px/1.3 var(--sr-font-text); letter-spacing: -.015em; color: var(--sr-form-ink); text-wrap: balance; }
+.srf-feature :is(h1, h2) a { color: inherit; text-decoration: none; }
+.srf-feature :is(h1, h2) a:hover { text-decoration: underline; text-underline-offset: .15em; }
 .srf-page .srf-feature-place { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 13px; color: var(--sr-form-caption); }
 .srf-page .srf-feature-text { margin-top: 6px; font: 400 16px/1.55 var(--sr-font-text); color: var(--sr-form-ink); }
 .srf-feature-more { margin-top: 6px; font-size: 13px; }

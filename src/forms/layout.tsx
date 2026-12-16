@@ -39,8 +39,10 @@ export function FormSection({ id, heading, children }: { id?: string; heading: s
 export type Stat = { label: string; value: React.ReactNode };
 
 /** The selected project: wide photo, title, place, a sentence, optional longer text, and a row of facts. */
-export function ProjectFeature({ id, label, title, href, place, description, more, image, stats = [] }: {
+export function ProjectFeature({ id, label, title, href, place, description, more, image, stats = [], heading: Heading = "h2" }: {
   id?: string;
+  /** "h1" when the project is what the page is about. */
+  heading?: "h1" | "h2";
   /** Small grey line above the title. */
   label?: string;
   title: string;
@@ -59,7 +61,7 @@ export function ProjectFeature({ id, label, title, href, place, description, mor
       {image && <img className="srf-feature-photo" src={image.src} alt={image.alt} />}
       <div className="srf-feature-body">
         {label && <p className="srf-feature-label">{label}</p>}
-        <h2>{href ? <a href={href}>{title}</a> : title}</h2>
+        <Heading>{href ? <a href={href}>{title}</a> : title}</Heading>
         {place && (
           <p className="srf-feature-place">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>

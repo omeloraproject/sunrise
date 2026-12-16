@@ -1,6 +1,6 @@
 {
   "name": "@omelora/sunrise",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": false,
   "type": "module",
   "main": "./src/index.ts",
@@ -16,6 +16,8 @@
     "./org-link": "./src/components/OrgLink.tsx",
     "./project-card": "./src/components/ProjectCard.tsx",
     "./photo-card": "./src/components/PhotoCard.tsx",
+    "./navbar": "./src/components/OmeloraNavbar.tsx",
+    "./scene": "./src/components/Scene.tsx",
     "./forms": "./src/forms/index.ts",
     "./forms.css": "./forms.css"
   },
