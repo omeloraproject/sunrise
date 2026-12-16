@@ -32,8 +32,8 @@ export const OMELORA_NAV: NavItem[] = [
 
 /** Bridge is for volunteers. Fundraise is for clubs. */
 export const OMELORA_SIGN_IN: NavLink[] = [
-  { label: "Log in to Bridge", href: "https://bridge.omelora.org" },
-  { label: "Log in to Fundraise", href: "https://fundraise.omelora.org/signin" },
+  { label: "Club login", href: "https://fundraise.omelora.org/signin" },
+  { label: "Volunteer login", href: "https://bridge.omelora.org" },
 ];
 export const OMELORA_DONATE: NavLink = { label: "Donate", href: "https://givebutter.com/kfk2025" };
 
