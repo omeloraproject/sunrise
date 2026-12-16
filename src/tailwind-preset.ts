@@ -3,6 +3,10 @@ import { theme } from "./theme";
 /**
  * Tailwind preset for Sunrise tokens.
  * Consuming apps: presets: [sunrisePreset]
+ *
+ * Apps should not override these colors. To change a color everywhere, change
+ * it in tokens.ts. Load Inter with next/font as the CSS variable --font-inter
+ * and put that class on <html>.
  */
 export const sunrisePreset = {
   theme: {
@@ -18,6 +22,8 @@ export const sunrisePreset = {
           foreground: theme.colors.mutedForeground,
         },
         border: theme.colors.border,
+        input: theme.colors.input,
+        link: theme.colors.link,
         ring: theme.colors.ring,
         destructive: {
           DEFAULT: theme.colors.destructive,
@@ -28,8 +34,18 @@ export const sunrisePreset = {
           foreground: theme.colors.cardForeground,
         },
         primary: {
-          DEFAULT: theme.colors.sunrise[500],
-          foreground: "#202124",
+          DEFAULT: theme.colors.primary,
+          hover: theme.colors.primaryHover,
+          soft: theme.colors.primarySoft,
+          foreground: theme.colors.primaryForeground,
+        },
+        // Older name for the same blue. Use primary in new code.
+        bridge: {
+          action: {
+            DEFAULT: theme.colors.primary,
+            hover: theme.colors.primaryHover,
+            soft: theme.colors.primarySoft,
+          },
         },
         secondary: {
           DEFAULT: theme.colors.pink[500],

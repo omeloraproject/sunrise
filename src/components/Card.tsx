@@ -4,7 +4,7 @@ import { cn } from "../lib/cn";
 const variants = {
   default: "border border-border bg-card text-card-foreground",
   elevated: "border border-border bg-card text-card-foreground shadow-md",
-  outline: "border border-border bg-background text-foreground",
+  outline: "border border-border bg-background text-foreground shadow-sm",
   muted: "border border-transparent bg-muted text-foreground",
 } as const;
 

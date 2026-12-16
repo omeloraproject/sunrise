@@ -1,0 +1,143 @@
+/* Sunrise form pages. Values come from sunrise.css (src/tokens.ts). Rules: README, "Form pages". */
+.srf-page, .srf-page * { box-sizing: border-box; }
+:where(.srf-page) :where(h1, h2, p, ul, label) { margin: 0; padding: 0; }
+.srf-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, var(--sr-form-page-max)) minmax(0, 1fr); align-items: start; padding: 56px 20px 40px; color: var(--sr-form-ink); font: 400 14px/1.55 var(--sr-font-body); }
+/* One outlined card around the whole form, title included. Same outline and shadow as the project pages. */
+.srf-card { grid-column: 2; grid-row: 1; min-width: 0; padding: 32px; border: 1px solid #e6e7ea; border-radius: 12px; background: var(--sr-white); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }
+.srf-page [hidden] { display: none; }
+.srf-page :is(a, button, summary):focus-visible { outline: 2px solid var(--sr-blue); outline-offset: 3px; border-radius: 4px; }
+
+/* Type */
+/* Form heading: the same on every form. Values: --sr-form-title-* and --sr-form-subtitle-* tokens. */
+.srf-page .srf-title { margin-top: 24px; font: var(--sr-form-title-weight) var(--sr-form-title-size)/var(--sr-form-title-line-height) var(--sr-font-title); letter-spacing: var(--sr-form-title-tracking); color: var(--sr-form-title-color); text-wrap: balance; }
+.srf-page .srf-heading { font: 600 19px/1.35 var(--sr-font-text); letter-spacing: -.01em; color: var(--sr-form-ink); }
+.srf-page .srf-caption { margin-top: 4px; font-size: var(--sr-form-caption-size); line-height: 1.5; color: var(--sr-form-caption); }
+.srf-page .srf-caption:empty { display: none; }
+.srf-detail { color: var(--sr-form-caption); }
+.srf-note { font: 400 12px var(--sr-font-body); color: var(--sr-form-caption); }
+.srf-page .srf-link { color: var(--sr-blue); font: 600 13px/1.5 var(--sr-font-label); text-decoration: none; }
+.srf-page .srf-link:hover { color: var(--sr-blue-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Table of contents: in the left margin. Its look comes from sunrise.css. */
+.srf-page [id] { scroll-margin-top: 20px; }
+.srf-toc { grid-column: 1; grid-row: 1; justify-self: end; margin-right: 22px; }
+
+/* Lede, selected project, notes */
+.srf-page .srf-lede { margin-top: var(--sr-form-subtitle-gap); max-width: 36em; font: 400 var(--sr-form-subtitle-size)/1.6 var(--sr-font-text); color: var(--sr-form-subtitle-color); }
+.srf-feature { margin-top: 16px; overflow: hidden; border: 1.5px solid #dfe1e5; border-radius: 10px; background: #fbfbfc; }
+.srf-feature-photo { display: block; width: 100%; height: 170px; object-fit: cover; object-position: 50% 60%; background: var(--sr-surface); }
+.srf-feature-body { padding: 14px 16px 14px; }
+.srf-page .srf-feature-label { font-size: 12px; color: var(--sr-form-caption); }
+.srf-page .srf-feature h2 { margin-top: 0; font: 600 18px/1.3 var(--sr-font-text); letter-spacing: -.015em; color: var(--sr-form-ink); text-wrap: balance; }
+.srf-feature h2 a { color: inherit; text-decoration: none; }
+.srf-feature h2 a:hover { text-decoration: underline; text-underline-offset: .15em; }
+.srf-page .srf-feature-place { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 13px; color: var(--sr-form-caption); }
+.srf-page .srf-feature-text { margin-top: 6px; font: 400 16px/1.55 var(--sr-font-text); color: var(--sr-form-ink); }
+.srf-feature-more { margin-top: 6px; font-size: 13px; }
+.srf-feature-more summary { color: var(--sr-blue); font-weight: 500; cursor: pointer; }
+.srf-page .srf-feature-more p { margin-top: 6px; font: 400 13px/1.6 var(--sr-font-text); color: var(--sr-text-soft); white-space: pre-line; }
+.srf-stats { display: grid; grid-auto-flow: column; grid-auto-columns: max-content; justify-content: space-between; gap: 10px 20px; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid #ececef; }
+.srf-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.srf-stats dd { margin: 0; white-space: nowrap; font: 600 17px/1.3 var(--sr-font-heading); color: var(--sr-form-ink); }
+.srf-stats dd:has(.sr-org-icon-link) { display: flex; flex-wrap: wrap; gap: 6px; font-size: 16px; }
+.srf-stats dt { margin-top: 1px; font-size: 12px; color: var(--sr-form-caption); }
+.srf-note-block { margin-top: 12px; padding: 10px 12px; border: 1px solid #dbe9f7; border-radius: 8px; background: #f4f8fd; }
+.srf-page .srf-note-block h2 { font: 600 13px/1.4 var(--sr-font-heading); color: var(--sr-form-ink); }
+.srf-page .srf-note-block p { margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--sr-text-soft); }
+
+/* Logo and Share: a compact row. Share stays quiet. */
+.srf-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.srf-top .sr-logo { gap: 12px; font-size: 30px; line-height: 1.2; letter-spacing: -.025em; }
+.srf-top .sr-logo img { width: 34px; height: 34px; border-radius: 8px; }
+.srf-page .srf-share { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; margin-right: -8px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--sr-form-caption); font: 500 14px/1 var(--sr-font-body); white-space: nowrap; cursor: pointer; }
+.srf-page .srf-share:hover { background: var(--sr-surface); color: var(--sr-form-ink); }
+
+/* Project card: content sets the height; the thumbnail sits at the top right. On phones only the title shares its row. */
+.srf-project { margin: 10px 0; padding: 16px 18px; border: 1px solid #eef0f3; border-radius: var(--sr-form-card-radius); background: #f9fafc; }
+.srf-project.has-photo { display: grid; grid-template: "title photo" auto "body photo" 1fr / minmax(0, 1fr) 140px; column-gap: 20px; }
+.srf-page .srf-project h2 { grid-area: title; font: 600 var(--sr-form-project-title-size)/1.3 var(--sr-font-label); letter-spacing: -.02em; color: var(--sr-form-ink); overflow-wrap: anywhere; }
+.srf-project img { grid-area: photo; width: 140px; height: 110px; object-fit: cover; object-position: 60% 65%; border-radius: 8px; background: var(--sr-surface); }
+.srf-project-body { grid-area: body; }
+.srf-page .srf-project p { margin-top: 3px; font: 400 16px/1.5 var(--sr-font-text); color: var(--sr-text-soft); }
+.srf-meta { margin-top: 4px; font-size: 13px; line-height: 1.6; color: var(--sr-form-caption); }
+.srf-meta .sr-org { color: inherit; font-weight: 400; }
+.srf-meta a.sr-org { text-decoration: underline; text-decoration-color: var(--sr-border-strong); text-underline-offset: .2em; }
+.srf-meta a.sr-org:hover { color: var(--sr-blue); }
+
+/* Project overview: the site's project card, with teams and goal beside it */
+.srf-overview { display: grid; grid-template-columns: minmax(0, 264px) minmax(0, 1fr); gap: 28px; align-items: start; margin: 12px 0 6px; }
+.srf-overview-side { display: grid; gap: 18px; padding-top: 4px; }
+.srf-page .srf-overview-side h2 { font: 600 var(--sr-form-label-size)/1.5 var(--sr-font-label); color: var(--sr-form-caption); }
+.srf-about { font: 400 15px/1.6 var(--sr-font-text); color: var(--sr-text-soft); white-space: pre-line; }
+
+/* Teams */
+.srf-participants { font-size: 15px; line-height: 1.6; }
+.srf-participants ul { display: grid; gap: 6px; margin-top: 6px; list-style: none; }
+.srf-participants .srf-detail { display: block; padding-left: 1.9em; font-size: 13px; }
+.srf-participants summary { margin-top: 6px; color: var(--sr-blue); font-size: 13px; font-weight: 500; cursor: pointer; }
+.srf-section { margin-top: 16px; padding-top: 16px; border-top: 1px solid #ececef; }
+.srf-section .srf-heading { margin-bottom: 0; }
+
+/* Fields */
+.srf-field { min-width: 0; margin-top: var(--sr-form-gap); }
+.srf-label { display: block; margin-bottom: 6px; font: 500 var(--sr-form-label-size)/1.4 var(--sr-font-body); color: #374151; }
+.srf-page .srf-input { display: block; width: 100%; height: 42px; margin: 0; padding: 0 12px; border: 1.5px solid var(--sr-form-input-border); border-radius: 6px; background: var(--sr-white); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); color: var(--sr-form-ink); font: 400 14px/1.4 var(--sr-font-body); }
+.srf-required { color: #9ca3af; font-weight: 400; }
+.srf-page .srf-description { margin: -2px 0 8px; font-size: 13px; line-height: 1.45; color: #6b7280; }
+.srf-input::placeholder { color: var(--sr-placeholder); opacity: 1; }
+.srf-page .srf-input:focus-visible { outline: 2px solid var(--sr-blue); outline-offset: -1px; border-color: var(--sr-blue); }
+.srf-page .srf-input[aria-invalid] { border-color: var(--sr-danger); }
+.srf-error, .srf-alert { color: var(--sr-danger); font-size: 13px; line-height: 1.5; }
+.srf-page .srf-error { margin-top: 4px; }
+.srf-page .srf-alert { margin-top: 20px; }
+.srf-page .srf-helper { display: block; margin-top: 5px; padding: 0; border: 0; background: none; color: var(--sr-form-caption); font: 500 var(--sr-form-caption-size)/1.5 var(--sr-font-body); text-align: left; cursor: pointer; }
+.srf-page .srf-helper:hover { color: var(--sr-form-ink); text-decoration: underline; text-underline-offset: 3px; }
+.srf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; align-items: start; }
+.srf-row > .srf-field:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Lookup */
+.srf-lookup { position: relative; }
+.srf-options { position: absolute; z-index: 10; top: 46px; left: 0; right: 0; max-height: 264px; overflow-y: auto; list-style: none; border: 1px solid var(--sr-form-input-border); border-radius: 6px; background: var(--sr-white); box-shadow: 0 6px 18px rgba(23, 32, 43, .08); }
+.srf-page .srf-options { padding: 4px; }
+.srf-options li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding: 9px 10px; border-radius: 5px; font-size: 15px; line-height: 1.4; cursor: pointer; }
+.srf-options li .srf-detail { font-size: 13px; }
+.srf-options li:hover, .srf-options li[aria-selected="true"] { background: var(--sr-surface); }
+
+/* Optional section */
+.srf-disclosure { margin-top: 14px; border-top: 1px solid #ececef; border-bottom: 1px solid #ececef; }
+.srf-disclosure + .srf-disclosure { margin-top: 0; border-top: 0; }
+.srf-disclosure[open] { padding-bottom: 12px; }
+.srf-disclosure[open] > summary { margin-bottom: -10px; }
+.srf-disclosure summary { padding: 9px 0; font: 600 var(--sr-form-label-size)/1.5 var(--sr-font-label); cursor: pointer; }
+
+/* Submit */
+.srf-submit { margin-top: 18px; text-align: center; }
+.srf-submit .srf-caption { margin-top: 8px; font-size: 12px; }
+.srf-page .srf-button { width: 100%; min-height: 44px; padding: 10px 20px; border: 0; border-radius: 6px; background: var(--sr-sun); color: var(--sr-form-ink); font: 600 15px/1.4 var(--sr-font-body); cursor: pointer; }
+
+.srf-page .srf-button:hover { background: #ffb800; }
+.srf-page .srf-button:disabled { opacity: .7; cursor: progress; }
+
+@media (max-width: 650px) {
+  .srf-page { padding: 28px 12px 32px; }
+  .srf-card { padding: 20px; }
+  .srf-feature-photo { height: 150px; }
+  .srf-page .srf-title { font-size: 26px; line-height: 34px; }
+  .srf-top .sr-logo { font-size: 24px; }
+  .srf-top .sr-logo img { width: 28px; height: 28px; border-radius: 7px; }
+  .srf-stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; justify-content: stretch; }
+  .srf-project { padding: 14px 16px; }
+  .srf-project.has-photo { grid-template: "title photo" auto "body body" auto / minmax(0, 1fr) 92px; column-gap: 14px; }
+  .srf-project img { width: 92px; height: 72px; }
+  .srf-row, .srf-overview { grid-template-columns: 1fr; }
+  .srf-overview { gap: 16px; }
+  .srf-page .srf-button { width: 100%; }
+}
+
+/* Dropdowns match text boxes. The placeholder choice is grey. */
+.srf-page select.srf-input { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23626873' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; cursor: pointer; }
+.srf-page select.srf-input:has(option[value=""]:checked) { color: var(--sr-placeholder); }
+.srf-section > .srf-disclosure:last-child { border-bottom: 0; padding-bottom: 0; }
+.srf-stats dd a.srf-stat-link { color: var(--sr-blue); font-size: 15px; font-weight: 600; text-decoration: none; }
+.srf-stats dd a.srf-stat-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+.srf-stats dd .srf-stat-small { font-size: 15px; }

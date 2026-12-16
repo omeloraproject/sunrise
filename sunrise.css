@@ -1,17 +1,23 @@
 /* Sunrise: Omelora's shared design tokens.
-   Generated from src/tokens.ts by scripts/build-css.mjs. Do not edit by hand.
+   Generated from src/tokens.ts and src/components.css by scripts/build-css.mjs. Do not edit by hand.
    Import once at the root of an app:  import "@omelora/sunrise/sunrise.css";
 
    Fonts by role:
      --sr-font-ui       headings, titles, buttons, inputs, small interface text (DM Sans)
      --sr-font-text     longer descriptions on main and basic pages (Sora)
      --sr-font-meta     grey detail lines and counts (Inter)
+     --sr-font-heading, --sr-font-body, --sr-font-label  form pages (Inter, Inter, DM Sans)
+     --sr-font-title    form titles (Figtree)
      --sr-font-display  big display words (Athletics) */
 
 :root {
   --sr-font-ui: var(--font-dm-sans), "DM Sans", sans-serif;
   --sr-font-text: var(--font-sora), "Sora", sans-serif;
   --sr-font-meta: var(--font-inter), "Inter", sans-serif;
+  --sr-font-heading: var(--font-inter), "Inter", sans-serif;
+  --sr-font-body: var(--font-inter), "Inter", sans-serif;
+  --sr-font-label: var(--font-dm-sans), "DM Sans", sans-serif;
+  --sr-font-title: var(--font-figtree), "Figtree", Roboto, sans-serif;
   --sr-font-display: "Athletics", sans-serif;
 
   --sr-navy: #10245a;
@@ -73,5 +79,83 @@
   --sr-layout-gutter: 24px;
   --sr-layout-gutter-phone: 12px;
 
+  --sr-form-page-background: #ffffff;
+  --sr-form-ink: #17202b;
+  --sr-form-soft: #555555;
+  --sr-form-caption: #626873;
+  --sr-form-line: #e5e7eb;
+  --sr-form-input-border: #d1d5db;
+  --sr-form-page-max: 700px;
+  --sr-form-title-size: 30px;
+  --sr-form-title-weight: 500;
+  --sr-form-title-color: #000000;
+  --sr-form-title-line-height: 42px;
+  --sr-form-title-tracking: normal;
+  --sr-form-subtitle-size: 17.6px;
+  --sr-form-subtitle-color: #111111;
+  --sr-form-subtitle-gap: 14.4px;
+  --sr-form-heading-size: 18px;
+  --sr-form-project-title-size: 19px;
+  --sr-form-body-size: 16px;
+  --sr-form-label-size: 15px;
+  --sr-form-caption-size: 12px;
+  --sr-form-card-radius: 12px;
+  --sr-form-input-radius: 7px;
+  --sr-form-gap: 16px;
+
   --sr-focus: 3px solid var(--sr-navy);
 }
+
+/* Components that work in any app. build-css.mjs adds this file to the end of sunrise.css. */
+
+/* Logo */
+.sr-logo, .sr-logo:hover { display: inline-flex; align-items: center; gap: 10px; color: #333; font: 700 22px/1.7 var(--sr-font-text); letter-spacing: -.02em; text-decoration: none; }
+.sr-logo span { color: #333; }
+.sr-logo img { display: block; width: 36px; height: 36px; border-radius: 8px; object-fit: cover; }
+@media (max-width: 860px) { .sr-logo, .sr-logo:hover { font-size: 20px; } }
+
+/* Table of contents. The page places it; set --sr-toc-top (sticky distance) and --sr-toc-accent on a parent to adjust.
+   !important: link colors and weights must beat each page's own link styles. */
+.sr-toc, .sr-toc-mobile { box-sizing: border-box; font-family: var(--sr-font-text); }
+.sr-toc { position: sticky; top: var(--sr-toc-top, 32px); width: 170px; padding: 1rem .9rem 1rem 1rem; border-radius: 12px; background: var(--sr-white); box-shadow: 0 1px 2px rgba(16, 36, 90, .06); }
+.sr-toc p { margin: 0 0 .6rem; font-size: .78rem; font-weight: 700; line-height: 1.6; letter-spacing: .04em; text-transform: uppercase; color: var(--sr-muted); }
+.sr-toc ul, .sr-toc-mobile ul { list-style: none; margin: 0; padding: 0; }
+.sr-toc a, .sr-toc-mobile a { display: block; padding: .35rem 0 .35rem .75rem; border-left: 2px solid #e6e9ef; color: #3a3a3a !important; font-size: .93rem; font-weight: 500 !important; line-height: 1.3; text-decoration: none !important; }
+.sr-toc a:hover, .sr-toc-mobile a:hover { color: var(--sr-text) !important; }
+.sr-toc a[aria-current], .sr-toc-mobile a[aria-current] { border-left-color: var(--sr-toc-accent, #0099ff); color: var(--sr-text) !important; font-weight: 700 !important; }
+.sr-toc-mobile { display: none; margin-top: 14px; border: 1px solid #e6e9ef; border-radius: 10px; }
+.sr-toc-mobile summary { min-height: 44px; box-sizing: border-box; padding: 10px 14px; color: var(--sr-text); font-size: .95rem; font-weight: 700; line-height: 1.5; cursor: pointer; }
+.sr-toc-mobile nav { padding: 0 14px 10px; }
+.sr-toc-mobile a { padding-top: .5rem; padding-bottom: .5rem; }
+@media (max-width: 1199px) { .sr-toc { display: none; } .sr-toc-mobile { display: block; } }
+
+/* Team, school and partner links. Flows with the text around it. */
+.sr-org { font-weight: 600; }
+a.sr-org { color: var(--sr-blue); text-decoration: none; }
+a.sr-org:hover { text-decoration: underline; text-underline-offset: .2em; }
+.sr-org-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; width: 1.5em; height: 1.5em; margin-right: .4em; border-radius: 50%; overflow: hidden; background: var(--sr-white); color: var(--sr-white); vertical-align: middle; position: relative; top: -.08em; text-decoration: none; }
+.sr-org-icon.is-sized { margin-right: 0; top: 0; }
+.sr-org-icon img { display: block; width: 100%; height: 100%; object-fit: cover; border: 1px solid rgba(0, 0, 0, .08); border-radius: 50%; box-sizing: border-box; }
+.sr-org-icon > span { font: 700 .64em/1 var(--sr-font-ui); letter-spacing: 0; color: var(--sr-white); }
+
+/* Photo card: projects and teams */
+.sr-photo-card { box-sizing: border-box; min-width: 0; background: #f9fafc; border: 1px solid #eef0f3; border-radius: .6rem; overflow: hidden; }
+.sr-photo-card-photo { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: #cfe6f8; }
+.sr-photo-card-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.sr-photo-card-title { margin: 0; padding: .95rem 1.05rem 0; font-family: var(--sr-font-ui); font-size: 1.12rem; font-weight: 700; line-height: 1.25; letter-spacing: normal; color: #111; text-wrap: balance; }
+.sr-photo-card .sr-photo-card-title a { color: inherit; font-weight: inherit; text-decoration: none; }
+.sr-photo-card-text { margin: 0; padding: .45rem 1.05rem 0; font-size: .95rem; line-height: 1.5; color: #3a3a3a; }
+.sr-photo-card-text:last-child { padding-bottom: 1.05rem; }
+.sr-photo-card-footer { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; align-self: start; padding: .8rem 1.05rem 1.05rem; font-size: .92rem; line-height: 1.4; color: #555; }
+.sr-photo-card-footer a { color: var(--sr-blue); font-weight: 600; }
+.sr-photo-card a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.sr-photo-card a:focus-visible { outline: 3px solid var(--sr-navy); outline-offset: 2px; border-radius: .3rem; }
+.sr-photo-card.is-small .sr-photo-card-title { font-size: 1rem; padding: .8rem .85rem 0; }
+.sr-photo-card.is-small .sr-photo-card-text { font-size: .88rem; padding: .4rem .85rem 0; }
+.sr-photo-card.is-small .sr-photo-card-text:last-child { padding-bottom: .9rem; }
+.sr-photo-card.is-small .sr-photo-card-footer { font-size: .85rem; padding: .7rem .85rem .9rem; }
+
+/* Icon-only team links */
+.sr-org-icon-link, .sr-photo-card a.sr-org-icon-link:hover { text-decoration: none; }
+.sr-org-icon-link { display: inline-flex; border-radius: 50%; }
+a.sr-org-icon-link:hover { opacity: .85; }
