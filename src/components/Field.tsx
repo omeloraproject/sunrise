@@ -33,7 +33,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     const fieldId = id ?? props.name;
     return (
       <Labelled id={fieldId} label={label} hint={hint}>
-        <select ref={ref} id={fieldId} className={cn(control, "h-11 px-3", className)} {...props} />
+        <select ref={ref} id={fieldId} className={cn("sr-select", className)} {...props} />
       </Labelled>
     );
   }

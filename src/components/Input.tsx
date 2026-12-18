@@ -15,11 +15,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const inputId = id ?? props.name;
 
     return (
-      <div className="flex w-full flex-col gap-1.5">
+      <div className="sr-input-field flex w-full flex-col gap-1.5">
         {label ? (
           <label
             htmlFor={inputId}
-            className="text-sm font-medium text-foreground"
+            className="sr-input-label text-sm font-medium text-foreground"
           >
             {label}
           </label>
@@ -34,6 +34,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
             "disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground",
             error ? "border-destructive" : "border-input",
+            "sr-input",
             className
           )}
           aria-invalid={error || undefined}
