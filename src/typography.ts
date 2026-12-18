@@ -8,7 +8,7 @@ export const raised =
  * Font family intentionally comes from the Sunrise preset used by the app.
  */
 export const typography = {
-  pageTitle: "text-3xl font-bold leading-tight tracking-tight sm:text-4xl",
+  pageTitle: "sr-page-title",
   sectionTitle: "text-xl font-semibold leading-snug tracking-tight",
   cardTitle: "text-base font-semibold leading-snug tracking-normal",
   body: "text-base font-normal leading-relaxed tracking-normal",

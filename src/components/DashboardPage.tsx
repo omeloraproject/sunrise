@@ -26,8 +26,21 @@ export function DashboardPage({
   );
 }
 
-export function PageTitle({ children }: { children: React.ReactNode }) {
-  return <h1 className={cn(typography.pageTitle, textColor.primary)}>{children}</h1>;
+export function PageTitle({
+  children,
+  align = "left",
+}: {
+  children: React.ReactNode;
+  align?: "left" | "center";
+}) {
+  return (
+    <h1
+      className="sr-page-title"
+      data-align={align}
+    >
+      {children}
+    </h1>
+  );
 }
 
 /** Big page title, an optional line under it, and actions on the right. */
