@@ -5,14 +5,15 @@ import { cn } from "../lib/cn";
 export type SegmentOption = { value: string; label: string };
 
 /** A row of choices, used to filter lists. The chosen one is outlined. Scrolls sideways on phones. */
-export function SegmentedControl({ options, value, onValueChange, className }: {
+export function SegmentedControl({ options, value, onValueChange, className, variant = "default" }: {
   options: readonly SegmentOption[];
   value?: string;
   onValueChange: (value: string) => void;
   className?: string;
+  variant?: "default" | "pill";
 }) {
   return (
-    <div className={cn("flex max-w-full gap-1 overflow-x-auto p-0.5", className)}>
+    <div className={cn("flex max-w-full gap-1 overflow-x-auto p-0.5", className, variant === "pill" && "sr-pill-filters")}>
       {options.map((option) => (
         <button
           key={option.value}
