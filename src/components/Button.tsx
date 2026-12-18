@@ -41,7 +41,15 @@ export function buttonClasses({
   size = "md",
   className,
 }: { variant?: ButtonVariant; size?: ButtonSize; className?: string } = {}) {
-  return cn(base, variants[variant], sizes[size], className);
+  return cn(
+  base,
+  variants[variant],
+  sizes[size],
+  "sr-button",
+  `sr-button--${variant}`,
+  `sr-button--${size}`,
+  className
+);
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(

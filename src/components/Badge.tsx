@@ -31,6 +31,9 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
         ref={ref}
         className={cn(
           "inline-flex items-center rounded-full font-medium",
+          "sr-badge",
+          `sr-badge--${variant}`,
+          `sr-badge--${size}`,
           variants[variant],
           sizes[size],
           className
