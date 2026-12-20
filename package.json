@@ -1,6 +1,6 @@
 {
   "name": "@omelora/sunrise",
-  "version": "0.9.4",
+  "version": "0.9.21",
   "private": false,
   "type": "module",
   "main": "./src/index.ts",
@@ -16,10 +16,11 @@
     "./org-link": "./src/components/OrgLink.tsx",
     "./project-card": "./src/components/ProjectCard.tsx",
     "./photo-card": "./src/components/PhotoCard.tsx",
-    "./navbar": "./src/components/OmeloraNavbar.tsx",
+    "./navbar": "./src/components/SiteNavbar.tsx",
     "./scene": "./src/components/Scene.tsx",
     "./forms": "./src/forms/index.ts",
-    "./forms.css": "./forms.css"
+    "./forms.css": "./forms.css",
+    "./registration-form": "./src/components/RegistrationForm.tsx"
   },
   "files": [
     "src",
@@ -43,6 +44,8 @@
     "typescript": "^5.6.3"
   },
   "dependencies": {
-    "lucide-react": "^1.91.0"
+    "@types/qrcode": "^1.5.6",
+    "lucide-react": "^1.91.0",
+    "qrcode": "^1.5.4"
   }
 }

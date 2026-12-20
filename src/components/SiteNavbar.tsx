@@ -104,7 +104,7 @@ function MenuIcon({ open }: { open: boolean }) {
 }
 
 /** The navbar on omelora.org. The same links, logo and buttons by default. */
-export function OmeloraNavbar({
+export function SiteNavbar({
   items = OMELORA_NAV,
   active,
   signIn = OMELORA_SIGN_IN,
@@ -197,7 +197,7 @@ export function OmeloraNavbar({
               {link.label}
             </a>
           ))}
-          <a href={local(cta.href)} className="onav-cta">
+          <a href={local(cta.href)} className="onav-cta sr-public-pill">
             {cta.label}
           </a>
           <button

@@ -20,19 +20,19 @@
  */
 export const fontRoles = {
   /** Headings, titles, buttons, inputs, labels, small interface text */
-  ui: 'var(--font-dm-sans), "DM Sans", sans-serif',
+  ui: 'var(--font-inter, Inter), sans-serif',
   /** Longer descriptions and paragraphs on main and basic pages */
-  text: 'var(--font-sora), "Sora", sans-serif',
+  text: 'var(--font-inter, Inter), sans-serif',
   /** Small grey detail lines (host · hours · due date) and counts */
-  meta: 'var(--font-inter), "Inter", sans-serif',
+  meta: 'var(--font-inter, Inter), sans-serif',
   /** Form pages: titles and project names, medium weight */
-  heading: 'var(--font-inter), "Inter", sans-serif',
+  heading: 'var(--font-inter, Inter), sans-serif',
   /** Form pages: descriptions and typed text */
-  body: 'var(--font-inter), "Inter", sans-serif',
+  body: 'var(--font-inter, Inter), sans-serif',
   /** Form pages: field labels and buttons */
-  label: 'var(--font-dm-sans), "DM Sans", sans-serif',
+  label: 'var(--font-inter, Inter), sans-serif',
   /** Form titles. Load Figtree with next/font as --font-figtree. */
-  title: 'var(--font-figtree), "Figtree", Roboto, sans-serif',
+  title: 'var(--font-inter, Inter), sans-serif',
   /** Big display words */
   display: '"Athletics", sans-serif',
 } as const;
