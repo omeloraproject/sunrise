@@ -19,17 +19,16 @@ const css = `/* Sunrise: Omelora's shared design tokens.
    Import once at the root of an app:  import "@omelora/sunrise/sunrise.css";
 
    Fonts by role:
-     --sr-font-ui       headings, titles, buttons, inputs, small interface text (DM Sans)
-     --sr-font-text     longer descriptions on main and basic pages (Sora)
-     --sr-font-meta     grey detail lines and counts (Inter)
-     --sr-font-heading, --sr-font-body, --sr-font-label  form pages (Inter, Inter, DM Sans)
-     --sr-font-title    form titles (Figtree)
-     --sr-font-display  big display words (Athletics) */
+     --sr-font-ui     Inter: headings, interface, body, numbers
+     --sr-font-lead   Sora: one lead paragraph or statement per screen
+   Every other --sr-font-* name is an older alias for Inter. */
 
 :root {${lines.join("\n")}
 
-  --sr-focus: 3px solid var(--sr-navy);
+  --sr-focus: 2px solid var(--sr-blue);
 }
+
+@media (max-width: 640px) { :root { --sr-layout-gutter: ${tokens.layout.gutterPhone}; } }
 
 `;
 

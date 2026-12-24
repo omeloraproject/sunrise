@@ -1,6 +1,6 @@
-/** A white button that looks like you can press it. */
+/** A white button. */
 export const raised =
-  "border border-input bg-gradient-to-b from-white to-[#F7F7F8] text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.08)] hover:to-[#EEEFF1]";
+  "border border-input bg-background text-foreground hover:bg-muted";
 
 /**
  * The type scale every Omelora app uses. Keep presentation decisions here so screens
@@ -9,6 +9,8 @@ export const raised =
  */
 export const typography = {
   pageTitle: "sr-page-title",
+  /** The explaining sentence, in Sora. One per screen. */
+  lead: "sr-lead",
   sectionTitle: "text-xl font-semibold leading-snug tracking-tight",
   cardTitle: "text-base font-semibold leading-snug tracking-normal",
   body: "text-base font-normal leading-relaxed tracking-normal",
@@ -20,7 +22,7 @@ export const typography = {
   buttonSecondary: raised,
   buttonPrimary: "bg-primary text-primary-foreground hover:bg-primary-hover",
   buttonActionQuiet: "bg-primary-soft text-link hover:bg-primary/20",
-  status: "text-xs font-medium leading-none tracking-wide",
+  status: "text-xs font-medium leading-none tracking-normal",
 } as const;
 
 /** Semantic foreground colors, mapped to the existing Sunrise color system. */

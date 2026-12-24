@@ -14,46 +14,67 @@
  */
 
 /**
- * Fonts, by role. Each one reads the next/font variable first (for example
- * --font-dm-sans from `DM_Sans({ variable: "--font-dm-sans" })`), then the
- * plain font name, so apps that load fonts another way still work.
+ * Fonts, by role. Two families, on every site and app:
+ *
+ *   Inter  headings, interface, body text, numbers
+ *   Sora   one lead paragraph or statement per screen (`lead`)
+ *
+ * Each reads the next/font variable first, then the plain name.
+ * The roles under "Older names" are all Inter and stay so existing CSS keeps working.
  */
+const inter = 'var(--font-inter, Inter), ui-sans-serif, system-ui, sans-serif';
+const sora = 'var(--font-sora, Sora), var(--font-inter, Inter), sans-serif';
 export const fontRoles = {
-  /** Headings, titles, buttons, inputs, labels, small interface text */
-  ui: 'var(--font-inter, Inter), sans-serif',
-  /** Longer descriptions and paragraphs on main and basic pages */
-  text: 'var(--font-inter, Inter), sans-serif',
-  /** Small grey detail lines (host · hours · due date) and counts */
-  meta: 'var(--font-inter, Inter), sans-serif',
-  /** Form pages: titles and project names, medium weight */
-  heading: 'var(--font-inter, Inter), sans-serif',
-  /** Form pages: descriptions and typed text */
-  body: 'var(--font-inter, Inter), sans-serif',
-  /** Form pages: field labels and buttons */
-  label: 'var(--font-inter, Inter), sans-serif',
-  /** Form titles. Load Figtree with next/font as --font-figtree. */
-  title: 'var(--font-inter, Inter), sans-serif',
-  /** Big display words */
-  display: '"Athletics", sans-serif',
+  /** Headings, buttons, inputs, labels, body text, numbers */
+  ui: inter,
+  /** The big sentence that explains a page. Never headings, buttons or small text. */
+  lead: sora,
+  // Older names
+  text: inter,
+  meta: inter,
+  heading: inter,
+  body: inter,
+  label: inter,
+  title: inter,
+  display: inter,
 } as const;
 
 export const brand = {
   /** Primary dark: selected pills, outline buttons, footer */
   navy: "#10245a",
-  /** Links */
-  blue: "#0a6fd1",
-  /** Links on tinted backgrounds */
-  blueDark: "#075aa8",
-  /** Main call-to-action button */
-  sun: "#ffc531",
-  orange: "#f48926",
-  red: "#f82c4e",
-  pink: "#ff4da1",
-  sky: "#09b5ff",
-  cyan: "#02baff",
-  lime: "#beea88",
+  /** Links and other blue text, focus rings, small blue circles with white text. Readable on white and light grey (4.6:1 or more). */
+  blue: "#006ecf",
+  /** Hovered links, and blue text on tinted backgrounds */
+  blueDark: "#0058a8",
+  /** Main buttons and big blue areas. White text on it is only 3.1:1, so keep that text large or bold, and never use it for blue text. */
+  blueBright: "#0094ff",
+  /** The edge and hover color of the main button */
+  blueBrightDark: "#0082e6",
   cream: "#fff8ed",
+
+  // The bright set: charts, icons and decoration. Too light for white text.
+  sun: "#ffc800",
+  orange: "#ff7a1a",
+  red: "#ff3348",
+  pink: "#ff64b8",
+  purple: "#c07bff",
+  sky: "#1fb0ff",
+  cyan: "#00c8f0",
+  lime: "#9be800",
+
+  // The vivid set: labels with white text. Use bold text of 19px or more, and never darken them.
+  vividBlue: "#0094ff",
+  vividOrange: "#fb6400",
+  vividPink: "#ff4da7",
+  vividPurple: "#a855ff",
+  vividGreen: "#22ab00",
 } as const;
+
+/** Circles with white initials: people, teams, schools and partners. Always show the name next to them or read it aloud. */
+export const iconColors = [
+  "#0094ff", "#22ab00", "#a855ff", "#ff3348", "#fb6400", "#00a39b",
+  "#6c5cff", "#ff4da7", "#ee7000", "#00a86b", "#d946ef", "#00a0c8",
+] as const;
 
 export const neutral = {
   white: "#ffffff",
@@ -67,13 +88,13 @@ export const neutral = {
   muted: "#555555",
   placeholder: "#6b6b6b",
   /** Quiet fills: step numbers, sample boxes */
-  surface: "#f2f2f0",
+  surface: "#f5f5f3",
   /** Dividers */
-  line: "#e4e7ec",
+  line: "#e8e8e5",
   /** Resting button and pill borders */
   border: "#e5e5e3",
   /** Input borders */
-  borderStrong: "#c4c8cf",
+  borderStrong: "#c9cac8",
   danger: "#b42318",
 } as const;
 
@@ -90,6 +111,14 @@ export const text = {
   lg: "1.15rem",
   xl: "1.5rem",
   "2xl": "clamp(1.6rem, 2.6vw, 2.1rem)",
+  /** The explaining sentence, in Sora */
+  lead: "clamp(1.0625rem, 1.4vw, 1.25rem)",
+  /** Page title in Bridge and on forms */
+  title: "clamp(1.75rem, 3vw, 2.25rem)",
+  /** Public page titles and big section headings */
+  headline: "clamp(1.75rem, 3vw, 2.25rem)",
+  /** Homepage hero only */
+  display: "clamp(2.25rem, 4.6vw, 3.625rem)",
 } as const;
 
 /** 4px steps */
@@ -123,9 +152,9 @@ export const button = {
 } as const;
 
 export const layout = {
-  contentMax: "1200px",
+  contentMax: "1240px",
   gutter: "24px",
-  gutterPhone: "12px",
+  gutterPhone: "20px",
 } as const;
 
 /** Form pages (forms.css). Approved December 2026: small medium-weight headings, quiet borders, compact spacing. */
@@ -235,27 +264,27 @@ export const colors = {
 
   // Semantic aliases
   background: "#FFFFFF",
-  foreground: "#202124",
+  foreground: "#111111",
   /** The only grey fill. Use it for loading, turned off and hover, never to decorate. */
-  muted: "#F4F5F6",
+  muted: neutral.surface,
   /** The only grey text. Never smaller than 14px. */
-  mutedForeground: "#666A73",
+  mutedForeground: neutral.muted,
   /** Cards, tables and dividers */
-  border: "#E3E4E8",
+  border: neutral.line,
   /** Anything you can type in or click */
-  input: "#CDD0D6",
+  input: neutral.borderStrong,
   /** Links, and whatever is selected. Dark enough to read on white. */
   link: brand.blue,
-  /** Main action color in every app: buttons, links, focus rings */
-  primary: "#1aa1ff",
-  primaryHover: "#178fdb",
+  /** Main action color in every app: buttons, progress bars, icon circles. For blue text use `link`. */
+  primary: brand.blueBright,
+  primaryHover: brand.blueBrightDark,
   primarySoft: "#EEF8FF",
   primaryForeground: "#FFFFFF",
-  ring: "#1aa1ff",
-  destructive: "#EF4444",
+  ring: brand.blue,
+  destructive: neutral.danger,
   destructiveForeground: "#FAFAFA",
   card: "#FFFFFF",
-  cardForeground: "#1F1F1F",
+  cardForeground: "#111111",
 } as const;
 
 export const space = { 0: "0px", ...spacing } as const;
@@ -280,6 +309,7 @@ export const fontWeights = {
 
 export const fonts = {
   sans: ['var(--font-inter, Inter)', 'Helvetica Neue', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+  lead: ['var(--font-sora, Sora)', 'var(--font-inter, Inter)', 'sans-serif'],
   mono: ['Fira Code', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
 } as const;
 

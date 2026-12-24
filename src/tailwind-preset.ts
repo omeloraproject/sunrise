@@ -5,8 +5,8 @@ import { theme } from "./theme";
  * Consuming apps: presets: [sunrisePreset]
  *
  * Apps should not override these colors. To change a color everywhere, change
- * it in tokens.ts. Load Inter with next/font as the CSS variable --font-inter
- * and put that class on <html>.
+ * it in tokens.ts. Load Inter and Sora with next/font as the CSS
+ * variables --font-inter and --font-sora and put both classes on <html>.
  */
 export const sunrisePreset = {
   theme: {
@@ -61,6 +61,8 @@ export const sunrisePreset = {
       fontWeight: theme.fontWeights,
       fontFamily: {
         sans: [...theme.fonts.sans],
+        /** Lead paragraphs only */
+        lead: [...theme.fonts.lead],
         mono: [...theme.fonts.mono],
       },
       borderRadius: theme.radii,
