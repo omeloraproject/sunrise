@@ -1,60 +1,66 @@
 import type { ReactNode } from "react";
-import { Card, CardContent } from "./Card";
-import { AppNavbar } from "./AppNavbar";
-
-const DEFAULT_LOGO =
-  "https://images.fillout.com/orgid-737092/flowpublicid-uti4bix9xv/widgetid-default/s679vNSfbFqQ99wz8NMNkJ/pasted-image-1783539610152-r5ns4yw4.png";
+import { Logo } from "./Logo";
+import { cn } from "../lib/cn";
 
 export interface AuthCardProps {
   title: string;
-  description?: string;
+  description?: ReactNode;
   children: ReactNode;
   footer?: ReactNode;
-  logoUrl?: string;
+  /** Shown beside the logo, such as "Bridge". */
   appName?: string;
   icon?: ReactNode;
-  /** Wider card, for pages with more than a short form. */
+  /** Room for more than a short form. */
   wide?: boolean;
+  /** A real photo beside the form on wide screens, so signing in feels like the rest of the site. */
+  image?: { src: string; alt: string; caption?: string };
+  /** Small photos in a row under the title. Each is cropped to 4:3. */
+  photos?: { src: string; alt: string }[];
+  /** Who and what the photos show. */
+  photosCaption?: ReactNode;
+  /** Right side of the top bar. */
+  actions?: ReactNode;
+  /** @deprecated The logo comes from the brand settings. */
+  logoUrl?: string;
 }
 
-export function AuthCard({
-  title,
-  description,
-  children,
-  footer,
-  logoUrl = DEFAULT_LOGO,
-  wide = false,
-  appName,
-  icon,
-}: AuthCardProps) {
+/** Sign-in, registration and other pages that ask for one thing. Same type and buttons as the public site. */
+export function AuthCard({ title, description, children, footer, appName, icon, wide = false, image, photos, photosCaption, actions }: AuthCardProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-sunrise-50">
-      {appName ? <AppNavbar appName={appName} /> : null}
-      <main className="flex flex-1 items-center justify-center px-4 py-10 sm:px-6">
-      <Card variant="elevated" className={`w-full ${wide ? "max-w-4xl" : "max-w-[440px]"} border border-border shadow-lg`}>
-        <CardContent className="flex flex-col gap-6 p-2 sm:p-4">
-          <div className="flex flex-col items-center gap-4">
-            {icon ?? (!appName ? (
-              <img src={logoUrl} alt="Omelora" className="h-14 w-14 rounded-2xl object-cover shadow-sm" />
-            ) : null)}
-            <h1 className="text-center text-2xl font-bold tracking-tight text-foreground sm:text-[1.65rem]">
-              {title}
-            </h1>
-            {description ? (
-              <p className="-mt-2 text-center text-sm leading-relaxed text-muted-foreground">
-                {description}
-              </p>
-            ) : null}
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <header className="sr-content-container flex h-[76px] items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <Logo />
+          {appName ? <span className="border-l border-border pl-3 text-base text-muted-foreground">{appName}</span> : null}
+        </div>
+        {actions}
+      </header>
+      <div className={cn("sr-content-container grid flex-1 gap-12 pb-16", image && "lg:grid-cols-2 lg:gap-20")}>
+        <main className={cn("mx-auto flex w-full flex-col justify-center gap-7 py-8 sm:py-12", wide ? "max-w-[600px]" : "max-w-[440px]")}>
+          {/* Centered, like every page title, unless a photo sits beside the form. */}
+          <div className={image ? undefined : "text-center"}>
+            {icon ? <div className={cn("mb-5", !image && "flex justify-center")}>{icon}</div> : null}
+            <h1 className="sr-page-title" data-align={image ? undefined : "center"}>{title}</h1>
+            {description ? <p className="sr-lead mt-3">{description}</p> : null}
           </div>
-          {children}
-          {footer ? (
-            <div className="text-center text-sm leading-relaxed text-muted-foreground">
-              {footer}
-            </div>
+          {photos?.length ? (
+            <figure>
+              <ul className="flex gap-2 sm:gap-3">
+                {photos.map((p) => <li key={p.src} className="min-w-0 flex-1"><img src={p.src} alt={p.alt} className="block aspect-[4/3] w-full rounded-xl bg-muted object-cover" /></li>)}
+              </ul>
+              {photosCaption ? <figcaption className="mt-3 text-center text-base leading-relaxed text-muted-foreground">{photosCaption}</figcaption> : null}
+            </figure>
           ) : null}
-        </CardContent>
-      </Card>
-      </main>
+          {children}
+          {footer ? <div className="text-base leading-relaxed text-muted-foreground">{footer}</div> : null}
+        </main>
+        {image ? (
+          <figure className="relative hidden overflow-hidden rounded-3xl bg-muted lg:block">
+            <img src={image.src} alt={image.alt} className="absolute inset-0 h-full w-full object-cover" />
+            {image.caption ? <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent px-7 pb-6 pt-20 text-base text-white">{image.caption}</figcaption> : null}
+          </figure>
+        ) : null}
+      </div>
     </div>
   );
 }
