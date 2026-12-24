@@ -20,13 +20,16 @@ export function SegmentedControl({ options, value, onValueChange, className, var
           type="button"
           aria-pressed={value === option.value}
           onClick={() => onValueChange(option.value)}
-          className={cn(
-            "h-10 shrink-0 whitespace-nowrap rounded-lg border px-3.5 text-sm font-medium transition-colors",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            value === option.value
-              ? "border-input bg-background text-link shadow-[inset_0_1px_3px_rgba(0,0,0,0.10)]"
-              : "border-transparent text-foreground hover:bg-muted"
-          )}
+          className={variant === "pill"
+            // sunrise.css draws pills. Utilities for color or shape here can win over it and hide the selected label.
+            ? "shrink-0 whitespace-nowrap transition-colors"
+            : cn(
+                "h-10 shrink-0 whitespace-nowrap rounded-lg border px-3.5 text-sm font-medium transition-colors",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                value === option.value
+                  ? "border-input bg-background text-link shadow-[inset_0_1px_3px_rgba(0,0,0,0.10)]"
+                  : "border-transparent text-foreground hover:bg-muted"
+              )}
         >
           {option.label}
         </button>

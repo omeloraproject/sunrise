@@ -1,57 +1,42 @@
 import * as React from "react";
 import { cn } from "../lib/cn";
 
-const control =
-  "w-full rounded-lg border border-input bg-background text-sm text-foreground transition-colors " +
-  "placeholder:text-muted-foreground " +
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring " +
-  "disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground";
+type FieldText = { label?: string; hint?: React.ReactNode; error?: boolean };
 
-function Labelled({ id, label, hint, children }: {
-  id?: string;
-  label?: string;
-  hint?: string;
-  children: React.ReactNode;
-}) {
+function Labelled({ id, label, hint, error, children }: FieldText & { id?: string; children: React.ReactNode }) {
   return (
-    <div className="flex w-full flex-col gap-1.5">
-      {label ? <label htmlFor={id} className="text-sm font-medium text-foreground">{label}</label> : null}
+    <div className="sr-input-field">
+      {label ? <label htmlFor={id} className="sr-input-label">{label}</label> : null}
       {children}
-      {hint ? <p className="text-sm text-muted-foreground">{hint}</p> : null}
+      {hint ? <p id={id ? `${id}-hint` : undefined} className={cn("sr-input-hint", error && "is-error")}>{hint}</p> : null}
     </div>
   );
 }
 
-export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
-  label?: string;
-  hint?: string;
-}
+export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement>, FieldText {}
 
 /** Dropdown that matches Input. */
 export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
-  ({ label, hint, id, className, ...props }, ref) => {
+  ({ label, hint, error, id, className, ...props }, ref) => {
     const fieldId = id ?? props.name;
     return (
-      <Labelled id={fieldId} label={label} hint={hint}>
-        <select ref={ref} id={fieldId} className={cn("sr-select", className)} {...props} />
+      <Labelled id={fieldId} label={label} hint={hint} error={error}>
+        <select ref={ref} id={fieldId} className={cn("sr-select", className)} aria-invalid={error || undefined} aria-describedby={hint && fieldId ? `${fieldId}-hint` : undefined} {...props} />
       </Labelled>
     );
   }
 );
 Select.displayName = "Select";
 
-export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
-  label?: string;
-  hint?: string;
-}
+export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement>, FieldText {}
 
 /** Multi-line text field that matches Input. */
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ label, hint, id, className, rows = 4, ...props }, ref) => {
+  ({ label, hint, error, id, className, rows = 4, ...props }, ref) => {
     const fieldId = id ?? props.name;
     return (
-      <Labelled id={fieldId} label={label} hint={hint}>
-        <textarea ref={ref} id={fieldId} rows={rows} className={cn(control, "px-3 py-2", className)} {...props} />
+      <Labelled id={fieldId} label={label} hint={hint} error={error}>
+        <textarea ref={ref} id={fieldId} rows={rows} className={cn("sr-textarea", className)} aria-invalid={error || undefined} aria-describedby={hint && fieldId ? `${fieldId}-hint` : undefined} {...props} />
       </Labelled>
     );
   }
@@ -64,10 +49,43 @@ export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputE
 
 export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
   ({ children, className, ...props }, ref) => (
-    <label className={cn("flex items-start gap-3 text-sm leading-relaxed text-foreground", className)}>
-      <input ref={ref} type="checkbox" className="mt-1 accent-primary" {...props} />
+    <label className={cn("flex items-start gap-3 text-base leading-relaxed text-foreground", className)}>
+      <input ref={ref} type="checkbox" className="mt-1 h-[18px] w-[18px] shrink-0 accent-primary" {...props} />
       <span>{children}</span>
     </label>
   )
 );
 Checkbox.displayName = "Checkbox";
+
+export interface ChoiceProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> {
+  children: React.ReactNode;
+  hint?: React.ReactNode;
+  /** Pick several */
+  multiple?: boolean;
+}
+
+/** One answer in a question. The whole box is the target. */
+export function Choice({ children, hint, multiple = false, className, ...props }: ChoiceProps) {
+  return (
+    <label className={cn("sr-choice", className)}>
+      <input type={multiple ? "checkbox" : "radio"} {...props} />
+      <span>{children}{hint ? <small>{hint}</small> : null}</span>
+    </label>
+  );
+}
+
+/** A question with a group of Choice answers. */
+export function ChoiceGroup({ legend, hint, columns = 1, children }: {
+  legend: string;
+  hint?: React.ReactNode;
+  columns?: 1 | 2 | 3;
+  children: React.ReactNode;
+}) {
+  return (
+    <fieldset className="min-w-0">
+      <legend className="sr-input-label mb-2">{legend}</legend>
+      {hint ? <p className="sr-input-hint -mt-1 mb-3">{hint}</p> : null}
+      <div className={cn("grid gap-2.5", columns === 2 && "sm:grid-cols-2", columns === 3 && "sm:grid-cols-3")}>{children}</div>
+    </fieldset>
+  );
+}
