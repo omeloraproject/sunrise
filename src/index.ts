@@ -27,12 +27,14 @@ export {
 } from "./tokens";
 export type { SunriseTokens } from "./tokens";
 
+export { BRAND } from "./brand";
+
 export { sunrisePreset } from "./tailwind-preset";
 
 export { Logo, LOGO_URL } from "./components/Logo";
 export { TableOfContents } from "./components/TableOfContents";
 export type { TocLink } from "./components/TableOfContents";
-export { OrgLink, OrgIcon, OrgIconLink } from "./components/OrgLink";
+export { OrgLink, OrgIcon, OrgIconLink, iconColor } from "./components/OrgLink";
 export type { Org } from "./components/OrgLink";
 export { ProjectCard } from "./components/ProjectCard";
 export { PhotoCard } from "./components/PhotoCard";
@@ -102,3 +104,9 @@ export * from "./components/Stepper";
 export * from "./components/AppNavbar";
 
 export * from "./components/QRCode";
+export * from "./components/StepList";
+export * from "./components/InstagramIcon";
+
+export * from "./components/Editorial";
+
+export * from "./components/FundraiserPage";
