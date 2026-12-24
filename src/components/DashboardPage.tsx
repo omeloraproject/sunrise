@@ -4,9 +4,9 @@ import { typography, textColor } from "../typography";
 import { cn } from "../lib/cn";
 
 const widths = {
-  sm: "max-w-xl gap-8",
-  md: "max-w-2xl gap-8",
-  lg: "max-w-4xl gap-6",
+  sm: "max-w-xl gap-10",
+  md: "max-w-3xl gap-10",
+  lg: "max-w-5xl gap-10",
 } as const;
 
 /** Page body for home pages and lists of cards. */
@@ -20,7 +20,7 @@ export function DashboardPage({
   className?: string;
 }) {
   return (
-    <div className={cn("mx-auto flex flex-col px-6 py-10 sm:px-10 sm:py-14", widths[width], className)}>
+    <div className={cn("mx-auto flex flex-col px-5 py-8 sm:px-10 sm:py-14", widths[width], className)}>
       {children}
     </div>
   );
@@ -53,7 +53,7 @@ export function DashboardHeader({ title, description, actions }: {
     <header className={cn("flex justify-between gap-4", description ? "flex-wrap items-start" : "items-center")}>
       <div>
         <PageTitle>{title}</PageTitle>
-        {description ? <p className={cn("mt-2", typography.body, textColor.secondary)}>{description}</p> : null}
+        {description ? <p className="sr-lead mt-3 max-w-[60ch]">{description}</p> : null}
       </div>
       {actions}
     </header>
@@ -141,7 +141,7 @@ export function LinkCard({
     <LinkTag
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="group flex items-center gap-5 rounded-xl border border-border bg-background p-5 shadow-sm transition-[border-color,background-color] hover:border-input hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:p-6"
+      className="group flex items-center gap-5 rounded-2xl border border-border bg-background p-5 transition-[border-color,background-color] hover:border-input hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:p-6"
     >
       {icon ? (
         <div className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-full", iconClassName)}>
