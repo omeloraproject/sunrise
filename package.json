@@ -1,6 +1,6 @@
 {
   "name": "@omelora/sunrise",
-  "version": "0.9.21",
+  "version": "0.11.21",
   "private": false,
   "type": "module",
   "main": "./src/index.ts",
@@ -11,6 +11,7 @@
     "./tailwind-preset": "./src/tailwind-preset.ts",
     "./sunrise.css": "./sunrise.css",
     "./tokens": "./src/tokens.ts",
+    "./brand": "./src/brand.ts",
     "./logo": "./src/components/Logo.tsx",
     "./table-of-contents": "./src/components/TableOfContents.tsx",
     "./org-link": "./src/components/OrgLink.tsx",
