@@ -5,14 +5,16 @@ import type { ReactNode } from "react";
 export function PublicPageHeader({
   title,
   description,
+  align = "center",
 }: {
   title: string;
   description?: ReactNode;
+  align?: "left" | "center";
 }) {
   return (
     <header className="sr-public-header">
-      <PageTitle align="center">{title}</PageTitle>
-      {description && <PageDescription align="center">{description}</PageDescription>}
+      <PageTitle align={align}>{title}</PageTitle>
+      {description && <PageDescription align={align}>{description}</PageDescription>}
     </header>
   );
 }
