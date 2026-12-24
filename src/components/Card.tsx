@@ -3,8 +3,8 @@ import { cn } from "../lib/cn";
 
 const variants = {
   default: "border border-border bg-card text-card-foreground",
-  elevated: "border border-border bg-card text-card-foreground shadow-md",
-  outline: "border border-border bg-background text-foreground shadow-sm",
+  elevated: "border border-border bg-card text-card-foreground ",
+  outline: "border border-border bg-background text-foreground",
   muted: "border border-transparent bg-muted text-foreground",
 } as const;
 
@@ -19,7 +19,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
     return (
       <div
         ref={ref}
-        className={cn("rounded-xl p-5 sm:p-6", variants[variant], className)}
+        className={cn("rounded-2xl p-5 sm:p-6", variants[variant], className)}
         {...props}
       />
     );
@@ -49,7 +49,7 @@ export const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
   ({ className, ...props }, ref) => (
     <h3
       ref={ref}
-      className={cn("text-lg font-bold leading-none tracking-tight", className)}
+      className={cn("text-lg font-semibold leading-snug tracking-tight", className)}
       {...props}
     />
   )

@@ -23,8 +23,8 @@ export function DataTable({ headers, children, plain = false }: {
   plain?: boolean;
 }) {
   return (
-    <div className={cn("overflow-x-auto", !plain && "rounded-xl border border-border shadow-sm")}>
-      <table className="w-full text-sm">
+    <div className={cn("overflow-x-auto", !plain && "border-t border-border")}>
+      <table className="w-full text-[0.9375rem]">
         <thead>
           <tr className="border-b border-border text-left">
             {headers.map((header, index) => {
@@ -33,7 +33,7 @@ export function DataTable({ headers, children, plain = false }: {
                 <th
                   key={index}
                   scope="col"
-                  className={cn(column.hideBelow && hidden[column.hideBelow], "px-4 py-3 font-semibold text-foreground")}
+                  className={cn(column.hideBelow && hidden[column.hideBelow], "py-3 pr-4 font-medium text-muted-foreground")}
                 >
                   {column.label}
                 </th>
@@ -65,7 +65,7 @@ export function DataCell({ children, muted = false, hideBelow, className }: {
     <td
       className={cn(
         hideBelow && hidden[hideBelow],
-        "px-4 py-3",
+        "py-3.5 pr-4 align-top",
         muted ? "text-muted-foreground" : "text-foreground",
         className
       )}
