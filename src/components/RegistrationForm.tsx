@@ -357,12 +357,12 @@ function ClubPicker({ clubs, answers, set }: {
 }) {
   const picked = clubs.find(c => c.id === answers.teamId);
   const [query, setQuery] = useState(picked?.name ?? "");
-  const words = query.trim().toLowerCase().split(/\\s+/).filter(Boolean);
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const searching = words.join("").length >= 2;
   const text = (c: Club) => `${c.name} ${c.location}`.toLowerCase();
 
   const whole = (c: Club) => {
-    const own = text(c).split(/[^\\p{L}\\p{N}]+/u);
+    const own = text(c).split(/[^\p{L}\p{N}]+/u);
     return words.filter(word => own.includes(word)).length;
   };
 

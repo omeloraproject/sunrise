@@ -1,14 +1,14 @@
 import * as React from "react";
+import { iconColors } from "../tokens";
 
 /** A team, school or partner center. `id` picks the color, so the same one always looks the same. */
 export type Org = { id: string; name: string; imageUrl?: string | null; href?: string | null };
 
-const COLORS = ["#0ea5e9", "#10b981", "#8b5cf6", "#f43f5e", "#f59e0b", "#14b8a6", "#6366f1", "#ec4899", "#f97316", "#65a30d", "#d946ef", "#0891b2"];
-
-function color(id: string): string {
+/** The circle color for a person or team. The same id gets the same color on every page and every visit. */
+export function iconColor(id: string): string {
   let hash = 0;
   for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) | 0;
-  return COLORS[Math.abs(hash) % COLORS.length];
+  return iconColors[Math.abs(hash) % iconColors.length];
 }
 
 /** "Divine Wounds Orphanage" → "DW". Skips small words. */
@@ -20,7 +20,7 @@ function initials(name: string): string {
 
 /** Round picture, or initials on a color when there's no picture. Sized to the text around it unless `size` (px) is set. */
 export function OrgIcon({ id, name, imageUrl, size }: Org & { size?: number }) {
-  const style = { ...(size ? { width: size, height: size, fontSize: size / 1.5 } : {}), ...(imageUrl ? {} : { background: color(id) }) };
+  const style = { ...(size ? { width: size, height: size, fontSize: size / 1.5 } : {}), ...(imageUrl ? {} : { background: iconColor(id) }) };
   return (
     <span className={size ? "sr-org-icon is-sized" : "sr-org-icon"} style={style} aria-hidden="true">
       {imageUrl ? <img src={imageUrl} alt="" /> : <span>{initials(name)}</span>}
